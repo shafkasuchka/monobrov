@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Искра — учёт заказов и склада</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<div class="pager">
+
+  <button type="button" class="on" data-page="sys">Учёт заказов (ИС)</button>
+  <button type="button" data-page="site">Страница закупок</button>
+</div>
+
+<div id="page-sys">
+<header>
+
+  <div class="brand">
+    <i class="mark">И</i>
+    <b>Завод Искра</b>
+    <span>ООО · учёт заказов и склада</span>
+  </div>
+  <nav id="nav"></nav>
+  <div id="who"></div>
+</header>
+
+<div class="hero"><div class="hero-in">
+  <h1>Учёт заказов и склада</h1>
+  <p>Внутренняя информационная система ООО «Завод Искра»: заказы, клиенты, номенклатура, отгрузки и отчёты.</p>
+</div>
+
+</div>
+<main id="app"></main>
+</div>
+
+<div id="page-site" class="site" hidden>
+
+<div class="top">
+  <nav class="wrap" aria-label="Основное меню">
+    <a href="#">Главная</a>
+    <a href="#">О компании</a>
+    <a href="#">Услуги</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="crumbs">Главная / Закупка материалов</div>
+      <h1>Закупка материалов<br>для производства</h1>
+      <p>Приглашаем поставщиков сырья и комплектующих к сотрудничеству с ООО «Завод Искра».</p>
+    </div>
+    <div class="logo" aria-label="Завод Искра">
+      <div class="mark">И</div>
+      <small>Завод Искра</small>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <section>
+    <div class="wrap">
+      <h2>Какие материалы мы закупаем</h2>
+      <p class="lead">Направления для предложений от поставщиков. Объёмы и спецификации уточняются по заявке.</p>
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th>Материал</th>
+            <th>Назначение</th>
+          </tr>
+        </thead>
+          <tbody>
+            <tr><td>Полимерное сырьё</td>
+              <td>Для производства плит, труб и профилей</td>
+            </tr>
+            <tr><td>Сырьё для теплоизоляции</td>
+              <td>Для теплоизоляционных плит и декора</td>
+            </tr>
+            <tr><td>Цемент и минеральные наполнители</td>
+              <td>Для гипсоцементных изделий</td>
+            </tr>
+            <tr><td>Упаковочные материалы</td>
+              <td>Плёнка, поддоны и обвязочная лента</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Условия сотрудничества</h2>
+      <div class="cols" style="margin-top:22px">
+        <div class="col"><div class="n">01</div>
+        <h3>Качество</h3>
+        <p>Укажите характеристики сырья и прилагаемые сертификаты качества.</p>
+      </div>
+        <div class="col"><div class="n">02</div>
+        <h3>Поставка</h3>
+        <p>Сообщите минимальную партию, сроки и условия доставки.</p>
+      </div>
+        <div class="col">
+          <div class="n">03</div>
+          <h3>Стоимость</h3>
+          <p>Предложите цену, порядок оплаты и срок действия предложения.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Стать поставщиком</h2>
+      <p class="lead">Расскажите о ваших материалах — мы рассмотрим предложение и свяжемся с вами для обсуждения деталей.</p>
+      <form id="sup" novalidate>
+        <div class="row">
+          <div class="f" data-f="company">
+            <label>Компания <b>*</b></label>
+            <input name="company" placeholder="Название организации">
+            <span class="err"></span>
+          </div>
+          <div class="f" data-f="person">
+            <label>Контактное лицо <b>*</b></label>
+            <input name="person" placeholder="Ваше имя">
+            <span class="err"></span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="f" data-f="phone">
+            <label>Телефон <b>*</b>
+            </label><input name="phone" type="tel" placeholder="+7 (___) ___-__-__">
+            <span class="err"></span>
+          </div>
+          <div class="f" data-f="email">
+            <label>Электронная почта <b>*</b></label>
+            <input name="email" type="email" placeholder="mail@company.ru">
+            <span class="err"></span>
+          </div>
+        </div>
+        <div class="f" data-f="material">
+          <label>Материал <b>*</b></label>
+          <input name="material" placeholder="Название и марка материала">
+          <span class="err"></span>
+        </div>
+        <div class="f" data-f="offer">
+          <label>Ваше предложение <b>*</b></label>
+          <textarea name="offer" placeholder="Объём, цена, сроки и условия поставки"></textarea>
+          <span class="err"></span>
+        </div>
+        <label class="attach">Прикрепить коммерческое предложение<input type="file" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx"></label>
+        <button class="sub" type="submit">ОТПРАВИТЬ ПРЕДЛОЖЕНИЕ</button>
+        <p class="note">Нажимая «Отправить», вы даёте согласие на обработку персональных данных в соответствии с политикой конфиденциальности.</p>
+        <div class="ok" id="ok">Спасибо! Предложение получено, мы свяжемся с вами.</div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    <div>
+      <div class="logo"><div class="mark">И</div><span>Завод Искра</span></div>
+      <p class="desc">ООО «Завод Искра» — производство полимерных и строительных материалов. Закупка сырья и комплектующих.</p>
+    </div>
+    <nav aria-label="Подвал">
+      <a href="#">Главная</a>
+      <a href="#">О компании</a>
+      <a href="#">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</div>
+
+
+</div>
+<div id="toasts"></div>
+<script src="script2.js"></script>
+</body>
+</html>
